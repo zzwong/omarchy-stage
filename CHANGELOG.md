@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2
+
+- Fixed Omarchy 4.5 / 4.6+ (Qt 6.12) compatibility by importing `qs.Commons`
+  as `Commons` and qualifying all `Commons.Color.*` references in `Stage.qml`
+  so `QtQuick.Color` no longer shadows the theme color singleton.
+
 ## 0.3.1
 
 - Fixed the `+` workspace action so it no longer jumps to an existing workspace
