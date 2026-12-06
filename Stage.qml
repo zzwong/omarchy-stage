@@ -11,6 +11,7 @@ import "StageLogic.js" as StageLogic
 import QtQuick.Effects
 import QtQuick.Shapes
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Item {
@@ -95,13 +96,13 @@ Item {
 
   // Theme tokens. The picker layout reuses the image-picker surface so the
   // overview matches the theme switcher; the cards layout shares [menu].
-  property color background: Color.menu.background
-  property color foreground: Color.menu.text
-  property color border: Color.menu.border
-  property color selectedBorder: Color.accent
-  property color pickerText: Color.imagePicker.text
-  property color pickerSelectedBorder: Color.imagePicker.selectedBorder
-  property color pickerUnselectedBorder: Color.imagePicker.unselectedBorder
+  property color background: Commons.Color.menu.background
+  property color foreground: Commons.Color.menu.text
+  property color border: Commons.Color.menu.border
+  property color selectedBorder: Commons.Color.accent
+  property color pickerText: Commons.Color.imagePicker.text
+  property color pickerSelectedBorder: Commons.Color.imagePicker.selectedBorder
+  property color pickerUnselectedBorder: Commons.Color.imagePicker.unselectedBorder
   readonly property int cornerRadius: Style.cornerRadius
 
   // Shear slope shared by every parallelogram (28px over the reference
@@ -1090,7 +1091,7 @@ Item {
         // Dim unselected slabs, matching the picker's treatment.
         Rectangle {
           anchors.fill: parent
-          color: Util.alpha(Color.background, slab.selected ? 0 : slab.dimOpacity)
+          color: Util.alpha(Commons.Color.background, slab.selected ? 0 : slab.dimOpacity)
           Behavior on color { ColorAnimation { duration: 170 } }
         }
 
@@ -1157,7 +1158,7 @@ Item {
         id: chipText
         anchors.centerIn: parent
         text: slab.workspace ? slab.workspace.id : ""
-        color: Color.menu.background
+        color: Commons.Color.menu.background
         font.family: Style.font.menuFamily
         font.pixelSize: Style.font.title
         font.weight: Font.DemiBold
@@ -1221,7 +1222,7 @@ Item {
     // so a translucent scrim reads as broken glass rather than frosted.
     Rectangle {
       anchors.fill: parent
-      color: Qt.alpha(Color.background, 0.92)
+      color: Qt.alpha(Commons.Color.background, 0.92)
     }
 
     MouseArea {
@@ -1953,7 +1954,7 @@ Item {
               Rectangle {
                 anchors.fill: parent
                 radius: root.cornerRadius
-                color: Color.background
+                color: Commons.Color.background
                 opacity: slot.highlighted ? 0 : 0.25
                 Behavior on opacity { NumberAnimation { duration: 160 } }
               }
@@ -1969,7 +1970,7 @@ Item {
                 font.pixelSize: Style.font.bodySmall
                 font.bold: true
                 style: Text.Outline
-                styleColor: Color.background
+                styleColor: Commons.Color.background
               }
 
               Rectangle {
@@ -1985,7 +1986,7 @@ Item {
                   id: wsLabel
                   anchors.centerIn: parent
                   text: slot.workspace.id
-                  color: slot.isFocused ? Color.menu.background : root.foreground
+                  color: slot.isFocused ? Commons.Color.menu.background : root.foreground
                   font.family: Style.font.menuFamily
                   font.pixelSize: Style.font.bodySmall
                   font.bold: true
